@@ -1,0 +1,454 @@
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <style>
+        :root {
+            font-size: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        img {
+            display: block;
+        }
+
+        main {
+            display: flex;
+            flex-flow: column;
+            gap: 5rem;
+            padding-bottom: 10rem;
+            position: relative;
+            z-index: 0;
+        }
+
+        @media (min-width: 1920px) {
+            :root {
+                font-size: .5209vw;
+            }
+        }
+
+        .shell {
+            max-width: 160rem;
+            margin: 0 auto;
+        }
+
+        .h {
+            position: fixed;
+            z-index: 1000;
+            top: 50%;
+            left: 50%;
+            transform: translate(calc(-50% - 100vmax), calc(-50% + 100vmax)) rotate(45deg);
+            width: 150vmax;
+            height: 150vmax;
+            background: white;
+            transition: transform 1s;
+            overflow: hidden;
+        }
+
+        #header_ctrl {
+            display: none;
+        }
+
+        #header_ctrl:checked ~ .h {
+            transform: translate(calc(-50% - 13vmax), calc(-50% + 13vmax)) rotate(45deg);
+        }
+
+        .open_header,
+        .close_header {
+            z-index: 900;
+            width: 5rem;
+            height: 5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .open_header {
+            position: fixed;
+        }
+
+        .open_header span {
+            display: block;
+            width: 90%;
+            height: 0.5rem;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            left: 50%;
+            background: black;
+        }
+
+        .open_header span:nth-child(1) {
+            top: 25%;
+        }
+
+        .open_header span:nth-child(2) {
+            top: 50%;
+        }
+
+        .open_header span:nth-child(3) {
+            top: 75%;
+        }
+
+        .close_header {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+        }
+
+        .close_header span {
+            display: block;
+            width: 100%;
+            height: 1rem;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            background: black;
+        }
+
+        .close_header span:nth-child(1) {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        .close_header span:nth-child(2) {
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .h__cont {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(calc(-50% - 0vmax), calc(-50% + -141vmax)) rotate(-45deg);
+            width: 50rem;
+            height: 50rem;
+            display: flex;
+            justify-content: center;
+            transition: transform 1s;
+        }
+
+        #header_ctrl:checked ~ .h .h__cont {
+            transform: translate(calc(-50% - 0vmax), calc(-50% + -18vmax)) rotate(-45deg);
+        }
+
+        .h__cont ul {
+            display: flex;
+            height: 100%;
+            flex-flow: column;
+            justify-content: center;
+            align-items: baseline;
+            gap: 2rem;
+        }
+
+        .h__cont ul li {
+            list-style: none;
+            font-size: 3rem;
+        }
+
+        .h__image {
+            position: absolute;
+            z-index: 10;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40rem;
+            overflow: hidden;
+        }
+
+        .h__image img {
+            position: absolute;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            top: 50%;
+            left: 50%;
+            transform: translate(calc(-50% - 0vmax), calc(-50% + -77vmax)) rotate(-45deg);
+            transition: transform 1s;
+        }
+
+        #header_ctrl:checked ~ .h .h__image img {
+            transform: translate(calc(-50% - 0vmax), calc(-50% + 46vmax)) rotate(-45deg);
+        }
+
+        .blurred_hover .shell {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .blurred_hover__item {
+            width: 20rem;
+            height: 20rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 1400px) {
+            .blurred_hover__item {
+                width: 40rem;
+                height: 40rem;
+            }
+        }
+
+        .blurred_hover__item .main_img {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 0;
+        }
+
+        .blurred_hover__item .main_img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .blurred_hover__item .rot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            transform: scale(1.4) rotate(45deg);
+            transition: all 0.5s;
+        }
+
+        .blurred_hover__item .rot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(0.72) rotate(-45deg);
+            transition: all 0.5s;
+        }
+
+        .blurred_hover:hover .blurred_hover__item {
+            transform: scale(0.95);
+        }
+
+        .blurred_hover:hover .blurred_hover__item .rot {
+            filter: blur(0.2rem);
+        }
+
+        .blurred_hover:hover .blurred_hover__item .rot img {
+            transform: scale(0.72) rotate(-45deg);
+        }
+
+        .blurred_hover:hover .blurred_hover__item:hover {
+            transform: scale(1);
+        }
+
+        .blurred_hover:hover .blurred_hover__item:hover .rot {
+            transform: translate(100%, -100%) scale(1.4) rotate(45deg);
+        }
+
+        .blurred_hover:hover .blurred_hover__item:hover .rot img {
+            transform: translate(0%, 101%) scale(0.82) rotate(-45deg);
+        }
+
+        .magnify_line .shell {
+            position: relative;
+        }
+
+        .magnify_line__main {
+            width: 100%;
+            position: relative;
+            z-index: 0;
+        }
+
+        .magnify_line__main img {
+            width: 100%;
+            height: auto;
+        }
+
+        .magnify_line__line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            width: 100%;
+            height: 20rem;
+            overflow: hidden;
+            --scale: 1.15;
+            --start: 0%;
+            --end: calc(100% - 20rem);
+            animation: scan-line-cont 10s infinite;
+        }
+
+        @keyframes scan-line-cont {
+            0% {
+                top: var(--start);
+                transform: scale(var(--scale));
+            }
+            50% {
+                top: var(--end);
+                transform: scale(var(--scale));
+            }
+            100% {
+                top: var(--start);
+                transform: scale(var(--scale));
+            }
+        }
+
+        .magnify_line__line img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            --scale: 1;
+            --start: 0%;
+            --end: calc(-100% + 20rem);
+            animation: scan-line-img 10s infinite;
+        }
+
+        @keyframes scan-line-img {
+            0% {
+                transform: translateY(var(--start)) scale(var(--scale));
+            }
+            50% {
+                transform: translateY(var(--end)) scale(var(--scale));
+            }
+            100% {
+                transform: translateY(var(--start)) scale(var(--scale));
+            }
+        }
+
+        .magnify_line--2 .magnify_line__line--2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            transform: scale(1.15);
+        }
+
+        .magnify_line--2 .magnify_line__line {
+            --scale: 1;
+        }
+    </style>
+
+    <body>
+        <input type="checkbox" id="header_ctrl">
+        <label class="open_header" for="header_ctrl">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <header class="h">
+            <div class="h__image">
+                <img src="https://www.apple.com/newsroom/videos/restore-fund-forest/posters/Apple-Restore-Fund-forest-01.jpg.large_2x.jpg" alt="">
+            </div>
+
+            <nav class="h__cont">
+                <label class="close_header" for="header_ctrl">
+                    <span></span>
+                    <span></span>
+                </label>
+
+                <ul>
+                    <li><a href="#">Lorem</a></li>
+                    <li><a href="#">Ipsum</a></li>
+                    <li><a href="#">Dolor</a></li>
+                    <li><a href="#">Forest</a></li>
+                    <li><a href="#">Amet</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section>
+                <div class="shell">
+                    <h1>Lorem Forest Ipsum</h1>
+                </div>
+            </section>
+<!-- https://images.pexels.com/photos/1423600/pexels-photo-1423600.jpeg?cs=srgb&dl=pexels-jplenio-1423600.jpg -->
+            <section class="blurred_hover">
+                <div class="shell">
+                    <div class="blurred_hover__item">
+                        <div class="main_img">
+                            <img src="https://www.fao.org/images/newsroomlibraries/breafing-notes/36949400340_030e4ae5f9_oab4ccd35-fd6a-4230-bd2e-f0113f50357d.jpg?sfvrsn=426ca1c_3" alt="">
+                        </div>
+
+                        <div class="rot">
+                            <img src="https://www.fao.org/images/newsroomlibraries/breafing-notes/36949400340_030e4ae5f9_oab4ccd35-fd6a-4230-bd2e-f0113f50357d.jpg?sfvrsn=426ca1c_3" alt="">
+                        </div>
+                    </div>
+                    
+                    <div class="blurred_hover__item">
+                        <div class="main_img">
+                            <img src="https://media.cntraveler.com/photos/5eb18e42fc043ed5d9779733/16:9/w_4288,h_2412,c_limit/BlackForest-Germany-GettyImages-147180370.jpg" alt="">
+                        </div>
+
+                        <div class="rot">
+                            <img src="https://media.cntraveler.com/photos/5eb18e42fc043ed5d9779733/16:9/w_4288,h_2412,c_limit/BlackForest-Germany-GettyImages-147180370.jpg" alt="">
+                        </div>
+                    </div>
+                    
+                    <div class="blurred_hover__item">
+                        <div class="main_img">
+                            <img src="https://images.nationalgeographic.org/image/upload/v1638892272/EducationHub/photos/hoh-river-valley.jpg" alt="">
+                        </div>
+
+                        <div class="rot">
+                            <img src="https://images.nationalgeographic.org/image/upload/v1638892272/EducationHub/photos/hoh-river-valley.jpg" alt="">
+                        </div>
+                    </div>
+                    
+                    <div class="blurred_hover__item">
+                        <div class="main_img">
+                            <img src="https://cdn.britannica.com/87/138787-050-33727493/Belovezhskaya-Forest-Poland.jpg" alt="">
+                        </div>
+
+                        <div class="rot">
+                            <img src="https://cdn.britannica.com/87/138787-050-33727493/Belovezhskaya-Forest-Poland.jpg" alt="">
+                        </div>
+                    </div>
+                    
+                    <div class="blurred_hover__item">
+                        <div class="main_img">
+                            <img src="https://www.wwf.org.uk/sites/default/files/styles/hero_s/public/2023-09/Tropical.jpg?h=790be497&itok=JbFUM0J_" alt="">
+                        </div>
+
+                        <div class="rot">
+                            <img src="https://www.wwf.org.uk/sites/default/files/styles/hero_s/public/2023-09/Tropical.jpg?h=790be497&itok=JbFUM0J_" alt="">
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <section class="magnify_line">
+                <div class="shell">
+                    <div class="magnify_line__main">
+                        <img src="https://plus.unsplash.com/premium_photo-1664300792059-863ccfe55932?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Zm9yZXN0fGVufDB8fDB8fHww" alt="">
+                    </div>
+
+                    <div class="magnify_line__line">
+                        <img src="https://plus.unsplash.com/premium_photo-1664300792059-863ccfe55932?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Zm9yZXN0fGVufDB8fDB8fHww" alt="">
+                    </div>
+                </div>
+            </section>
+
+            <section class="magnify_line magnify_line--2">
+                <div class="shell">
+                    <div class="magnify_line__main">
+                        <img src="https://plus.unsplash.com/premium_photo-1664300792059-863ccfe55932?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Zm9yZXN0fGVufDB8fDB8fHww" alt="">
+                    </div>
+
+                    <div class="magnify_line__line--2">
+                        <div class="magnify_line__line">
+                            <img src="https://plus.unsplash.com/premium_photo-1664300792059-863ccfe55932?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Zm9yZXN0fGVufDB8fDB8fHww" alt="">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
